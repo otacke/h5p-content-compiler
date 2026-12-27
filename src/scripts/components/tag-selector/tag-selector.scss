@@ -1,8 +1,6 @@
-@use '@styles/main';
-
 .tag-selector {
-  background-color: main.$color-background;
-  box-shadow: 10px 10px 30px main.$color-shadow-light;
+  background-color: var(--h5p-theme-ui-base);
+  box-shadow: 10px 10px 30px var(--color-shadow-light);
   box-sizing: border-box;
 
   &.display-none {
@@ -13,17 +11,24 @@
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--h5p-theme-spacing-xxs);
     list-style-type: none;
     margin: 0;
-    padding: 0.5rem;
+    padding: var(--h5p-theme-spacing-xxs);
+
+    // Same outline as buttons of H5P.Components
+    &:focus-visible {
+      border-radius: var(--h5p-theme-border-radius-large);
+      outline: 2px ridge var(--h5p-theme-contrast-cta-white);
+      outline-offset: 2px;
+    }
   }
 }
 
 .h5p-content:not(.using-mouse) .tag-list:focus .tag {
   &.focused {
-    outline: #000000 auto 1px;
-    outline: Highlight auto 1px ; // Firefox
-    outline: -webkit-focus-ring-color auto 1px;
+    // Same outline as buttons of H5P.Components
+    outline: 2px ridge var(--h5p-theme-contrast-cta-white);
+    outline-offset: 2px;
   }
 }

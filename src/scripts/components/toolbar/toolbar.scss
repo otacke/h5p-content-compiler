@@ -1,140 +1,67 @@
-@use '@styles/main';
-
-$button-pseudo-size: 1.15rem;
-$button-pseudo-offset: 0.575rem;
-
 .h5p-content-compiler-toolbar-tool-bar {
   align-items: center;
-  background-color: main.$color-background;
-  box-shadow: 10px 10px 30px main.$color-shadow-light;
+  background-color: var(--h5p-theme-ui-base);
+  box-shadow: 10px 10px 30px var(--color-shadow-light);
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
   flex-shrink: 0;
-  font-size: 1.25rem;
-  gap: 1rem;
+  font-size: var(--h5p-theme-font-size-xl);
+  gap: var(--h5p-theme-spacing-s);
   overflow: hidden;
-  padding: 0.5rem;
+  padding: var(--h5p-theme-spacing-xxs);
 
   .toolbar-buttons {
     display: flex;
     flex-direction: row;
     flex-grow: 1;
     flex-shrink: 1;
+    gap: calc(0.5 * var(--h5p-theme-spacing-xxs));
 
     .toolbar-button {
-      color: main.$color-joubelui-button-hover;
       position: relative;
 
-      &.toolbar-button-active {
-        color: main.$color-background;
+      &.toolbar-button-disabled {
+        background-color: var(--h5p-theme-ui-base);
+        color: var(--h5p-theme-text-third);
       }
 
-      &.toolbar-button-filter {
-        &::before {
-          content: "\f0b0";
-          font-family: "H5PFontAwesome4", sans-serif;
-          font-size: $button-pseudo-size;
-          height: $button-pseudo-size;
-          left: 50%;
-          margin-left: -$button-pseudo-offset;
-          margin-top: -$button-pseudo-offset;
-          position: absolute;
-          top: 50%;
-          width: $button-pseudo-size;
-        }
+      &::before {
+        font-family: "H5PFontAwesome4", sans-serif;
+        font-size: var(--h5p-theme-font-size-xl);
+        left: 50%;
+        line-height: 1;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
       }
 
-      &.toolbar-button-reorder {
-        &::before {
-          content: "\f047";
-          font-family: "H5PFontAwesome4", sans-serif;
-          font-size: $button-pseudo-size;
-          height: $button-pseudo-size;
-          left: 50%;
-          margin-left: -$button-pseudo-offset;
-          margin-top: -$button-pseudo-offset;
-          position: absolute;
-          top: 50%;
-          width: $button-pseudo-size;
-        }
+      &.toolbar-button-filter::before {
+        content: var(--icon-fontawesome-filter);
+      }
+
+      &.toolbar-button-reorder::before {
+        content: var(--icon-fontawesome-arrows-up-down-left-right);
       }
 
       &.toolbar-button-view {
         margin-right: auto;
 
         &::before {
-          content: "\f00c";
-          font-family: "H5PFontAwesome4", sans-serif;
-          font-size: $button-pseudo-size;
-          height: $button-pseudo-size;
-          left: 50%;
-          margin-left: -$button-pseudo-offset;
-          margin-top: -$button-pseudo-offset;
-          position: absolute;
-          top: 50%;
-          width: $button-pseudo-size;
+          content: var(--icon-fontawesome-check);
         }
       }
 
-      &.toolbar-button-tags {
-        &.toolbar-button-disabled {
-          background-color: main.$color-background;
-          color: main.$color-disabled;
-        }
-
-        &::before {
-          content: "\f02c";
-          font-family: "H5PFontAwesome4", sans-serif;
-          font-size: $button-pseudo-size;
-          height: $button-pseudo-size;
-          left: 50%;
-          margin-left: -$button-pseudo-offset;
-          margin-top: -$button-pseudo-offset;
-          position: absolute;
-          top: 50%;
-          width: $button-pseudo-size;
-        }
+      &.toolbar-button-tags::before {
+        content: var(--icon-fontawesome-tags);
       }
 
-      &.toolbar-button-reset {
-        &.toolbar-button-disabled {
-          background-color: main.$color-background;
-          color: main.$color-disabled;
-        }
-
-        &::before {
-          content: "\f021";
-          font-family: "H5PFontAwesome4", sans-serif;
-          font-size: $button-pseudo-size;
-          height: $button-pseudo-size;
-          left: 50%;
-          margin-left: -$button-pseudo-offset;
-          margin-top: -$button-pseudo-offset;
-          position: absolute;
-          top: 50%;
-          width: $button-pseudo-size;
-        }
+      &.toolbar-button-reset::before {
+        content: var(--icon-fontawesome-arrows-rotate);
       }
 
-      &.toolbar-button-reset-all {
-        &.toolbar-button-disabled {
-          background-color: main.$color-background;
-          color: main.$color-disabled;
-        }
-
-        &::before {
-          content: "\f01e";
-          font-family: "H5PFontAwesome4", sans-serif;
-          font-size: $button-pseudo-size;
-          height: $button-pseudo-size;
-          left: 50%;
-          margin-left: -$button-pseudo-offset;
-          margin-top: -$button-pseudo-offset;
-          position: absolute;
-          top: 50%;
-          width: $button-pseudo-size;
-        }
+      &.toolbar-button-reset-all::before {
+        content: var(--icon-fontawesome-arrow-rotate-right);
       }
     }
   }

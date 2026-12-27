@@ -123,7 +123,7 @@ export default class ContentCompiler extends H5P.EventDispatcher {
    * @param {H5P.jQuery} $wrapper Content's container.
    */
   attach($wrapper) {
-    $wrapper.get(0).classList.add('h5p-content-compiler');
+    $wrapper.get(0).classList.add('h5p-content-compiler', 'h5p-theme');
     $wrapper.get(0).appendChild(this.dom);
   }
 
@@ -161,6 +161,7 @@ export default class ContentCompiler extends H5P.EventDispatcher {
       {
         dictionary: this.dictionary,
         globals: this.globals,
+        title: Util.purifyHTML(this.extras?.metadata?.title),
         startWithEverything: this.params.behaviour.startWithEverything,
         allKeywordsPreselected: this.params.behaviour.allKeywordsPreselected,
         bindSelectionToTags: this.params.behaviour.bindSelectionToTags,

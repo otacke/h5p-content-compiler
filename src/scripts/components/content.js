@@ -37,6 +37,7 @@ export default class Content {
       this.messageBoxHint.setText(
         this.params.dictionary.get('l10n.noContents'),
       );
+      this.messageBoxHint.show();
       this.dom.append(this.messageBoxHint.getDOM());
 
       return;
@@ -94,19 +95,19 @@ export default class Content {
       this.intro.classList.add('h5p-content-compiler-content-intro');
 
       this.startScreen = new MediaScreen({
-        id: 'start',
         contentId: this.params.globals.get('contentId'),
+        title: this.params.title,
         introduction: this.params.titleScreen.titleScreenIntroduction,
         medium: this.params.titleScreen.titleScreenMedium,
-        buttons: [
-          { id: 'start', text: this.params.dictionary.get('l10n.start') },
-        ],
-        a11y: {
-          screenOpened: this.params.dictionary.get('a11y.startScreenWasOpened'),
+        l10n: {
+          buttonText: this.params.dictionary.get('l10n.start'),
         },
       }, {
         onButtonClicked: () => {
           this.handleTitleScreenClosed();
+        },
+        onResized: () => {
+          this.params.globals.get('resize')();
         },
       });
 
@@ -253,7 +254,8 @@ export default class Content {
     this.confirmationDialog = new ConfirmationDialog({
       globals: this.params.globals,
     });
-    document.body.append(this.confirmationDialog.getDOM());
+    // Theme variables for spacing are only available inside the H5P content
+    this.dom.append(this.confirmationDialog.getDOM());
 
     // Screenreader for polite screen reading
     document.body.append(Screenreader.getDOM());

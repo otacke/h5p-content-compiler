@@ -1,27 +1,28 @@
-@use "@styles/main";
-
-$content-border-radius: 0.5rem;
-$content-gap: 0.5rem;
+$content-gap: var(--h5p-theme-spacing-xxs);
 
 .h5p-content-compiler-card {
-  --card-padding: 0.5rem;
+  --card-border-width: 0.1rem;
 
-  border: 0.1rem solid main.$color-shadow-dark;
-  border-radius: 0.5rem;
+  // Inner radius of the card's border, avoids gaps in the corners
+  --card-content-border-radius: calc(var(--h5p-theme-border-radius-large) - var(--card-border-width));
+
+  background-color: var(--h5p-theme-ui-base);
+  border: var(--card-border-width) solid var(--h5p-theme-stroke-1);
+  border-radius: var(--h5p-theme-border-radius-large);
   box-sizing: border-box;
   display: flex;
   list-style-type: none;
   width: var(--card-width, 14rem);
-  padding: var(--card-padding, 0.5rem);
 
   .h5p-content-compiler-card-content {
     align-items: inherit;
     background: none;
     border: none;
-    cursor: pointer;
+    color: inherit;
+    cursor: inherit;
     display: flex;
     flex-direction: column;
-    font-size: 1rem;
+    font-size: var(--h5p-theme-font-size-m);
     gap: $content-gap;
     margin: 0;
     padding: 0;
@@ -29,15 +30,22 @@ $content-gap: 0.5rem;
     user-select: none;
     width: 100%;
 
+    // Same outline as buttons of H5P.Components
+    &:focus-visible {
+      border-radius: var(--card-content-border-radius);
+      outline: 2px ridge var(--h5p-theme-contrast-cta-white);
+      outline-offset: 2px;
+    }
+
     .h5p-content-compiler-card-label {
-      background-color: main.$color-primary;
-      border-radius: $content-border-radius $content-border-radius 0 0;
-      color: main.$color-background;
+      background-color: var(--h5p-theme-main-cta-base);
+      border-radius: var(--card-content-border-radius) var(--card-content-border-radius) 0 0;
+      color: var(--h5p-theme-contrast-cta);
       flex-grow: 0;
       font-weight: bold;
-      line-height: 1.5rem;
+      line-height: 1.5;
       overflow: hidden;
-      padding: 0.25rem 0.5rem;
+      padding: calc(0.5 * var(--h5p-theme-spacing-xxs)) var(--h5p-theme-spacing-xxs);
       text-align: center;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -47,15 +55,15 @@ $content-gap: 0.5rem;
       max-width: 100%;
 
       &.has-label {
-        margin-top: -$content-gap;
+        margin-top: calc(-1 * #{$content-gap});
       }
 
       &:not(.has-label) {
-        border-radius: $content-border-radius $content-border-radius 0 0;
+        border-radius: var(--card-content-border-radius) var(--card-content-border-radius) 0 0;
       }
 
       &.fixed-ratio {
-        height: calc((var(--card-width, 14rem) - 2 * var(--card-padding, 0.5rem)) / var(--card-image-ratio-width, 16) * var(--card-image-ratio-height, 9));
+        height: calc((var(--card-width, 14rem) - 2 * var(--card-border-width)) / var(--card-image-ratio-width, 16) * var(--card-image-ratio-height, 9));
         object-fit: cover;
       }
     }
@@ -64,12 +72,12 @@ $content-gap: 0.5rem;
       display: -webkit-box;
       flex-grow: 1;
       overflow: hidden;
-      padding: 0;
+      padding: 0 var(--h5p-theme-spacing-xxs);
       -webkit-line-clamp: var(--card-introduction-clamp);
       -webkit-box-orient: vertical;
 
       &:not(.empty) {
-        margin: 0.5rem 0;
+        margin: var(--h5p-theme-spacing-xxs) 0;
       }
 
       &.empty {
@@ -78,16 +86,20 @@ $content-gap: 0.5rem;
     }
 
     .h5p-content-compiler-card-status {
-      border-top: 1px solid main.$color-shadow-dark;
-      color: main.$color-primary;
+      border-top: 1px solid var(--h5p-theme-stroke-1);
+      color: var(--h5p-theme-main-cta-base);
       font-weight: bold;
-      min-height: 1.5rem;
+      min-height: 1.5em;
       overflow: hidden;
-      padding: 0.5rem 0 0 0;
+      padding: var(--h5p-theme-spacing-xxs);
       text-align: center;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+  }
+
+  &:hover {
+    border-color: var(--h5p-theme-main-cta-base);
   }
 
   &.display-none {
@@ -95,19 +107,19 @@ $content-gap: 0.5rem;
   }
 
   &.dragging {
-    background: #e9edfe;
-    border-color: #0825ff;
-    color: #6774ff;
+    background-color: var(--h5p-theme-alternative-light);
+    border-color: var(--h5p-theme-main-cta-base);
+    color: var(--h5p-theme-main-cta-light);
 
     .h5p-content-compiler-card-content .h5p-content-compiler-card-label {
-      background-color: #6774ff;
+      background-color: var(--h5p-theme-main-cta-light);
     }
   }
 
   &.filter {
     &.selected {
-      border-color: main.$color-primary;
-      box-shadow: 0 0 0.25rem main.$color-primary;
+      border-color: var(--h5p-theme-main-cta-base);
+      box-shadow: 0 0 0.25rem var(--h5p-theme-main-cta-base);
     }
 
     &:hover {
@@ -121,8 +133,8 @@ $content-gap: 0.5rem;
     }
 
     &.activated {
-      border-color: main.$color-primary;
-      box-shadow: 0 0 0.25rem main.$color-primary;
+      border-color: var(--h5p-theme-main-cta-base);
+      box-shadow: 0 0 0.25rem var(--h5p-theme-main-cta-base);
     }
 
     &:hover {

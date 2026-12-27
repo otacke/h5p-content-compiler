@@ -1,9 +1,7 @@
-@use "@styles/main";
-
 .h5p-content-compiler-cards-list {
   box-sizing: border-box;
   display: grid;
-  gap: 1rem;
+  gap: var(--h5p-theme-spacing-s);
   grid-template-columns: repeat(auto-fit, var(--card-width, 14rem));
   margin: 0;
   padding: 0;

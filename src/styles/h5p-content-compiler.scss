@@ -1,11 +1,27 @@
-@use "@styles/main";
-
 .h5p-content-compiler {
-  background-color: main.$color-background;
-  color: main.$color-text;
+  /* Colors */
+  --color-shadow-light: rgba(166, 166, 166, .2);
+
+  /* Icons */
+  --icon-fontawesome-arrow-rotate-right: '\f01e';
+  --icon-fontawesome-arrows-rotate: '\f021';
+  --icon-fontawesome-arrows-up-down-left-right: '\f047';
+  --icon-fontawesome-check: '\f00c';
+  --icon-fontawesome-filter: '\f0b0';
+  --icon-fontawesome-list-check: '\f0ae';
+  --icon-fontawesome-tags: '\f02c';
+  --icon-fontawesome-xmark: '\f00d';
+
+  background-color: var(--h5p-theme-ui-base);
+  color: var(--h5p-theme-text-primary);
+
+  button {
+    font-family: inherit;
+  }
 
   .h5p-content-compiler-main {
     box-sizing: border-box;
+    container: content-compiler / inline-size;
     display: flex;
     flex-direction: column;
     justify-content: center;
