@@ -234,7 +234,7 @@ export default class TagSelector {
     }
     else if (event.code === 'End') {
       this.moveButtonFocus(
-        Object.keys(this.buttons).length - 1 - this.currentTagIndex,
+        Object.keys(this.tags).length - 1 - this.currentTagIndex,
       );
     }
     else if (event.code === 'Enter' || event.code === 'Space') {
