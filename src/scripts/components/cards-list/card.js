@@ -230,12 +230,12 @@ export default class Card {
     if (state) {
       this.dom.classList.add('selected');
       this.isSelected = true;
-      this.status.innerHTML = this.params.dictionary.get('l10n.selected');
+      this.status.innerText = this.params.dictionary.get('l10n.selected');
     }
     else {
       this.dom.classList.remove('selected');
       this.isSelected = false;
-      this.status.innerHTML = null;
+      this.status.innerText = '';
     }
 
     this.updateAriaLabel();
@@ -287,7 +287,7 @@ export default class Card {
 
     this.updateAriaLabel();
 
-    this.status.innerHTML = this.params.dictionary.get(
+    this.status.innerText = this.params.dictionary.get(
       `l10n.status${this.statusCode}`,
     );
   }
@@ -301,17 +301,17 @@ export default class Card {
 
     if (mode === this.params.globals.get('modes').filter) {
       if (this.isSelected) {
-        this.status.innerHTML = this.params.dictionary.get('l10n.selected');
+        this.status.innerText = this.params.dictionary.get('l10n.selected');
       }
       else {
-        this.status.innerHTML = null;
+        this.status.innerText = '';
       }
     }
     else if (mode === this.params.globals.get('modes').reorder) {
-      this.status.innerHTML = null;
+      this.status.innerText = '';
     }
     else if (mode === this.params.globals.get('modes').view) {
-      this.status.innerHTML = this.params.dictionary.get(
+      this.status.innerText = this.params.dictionary.get(
         `l10n.status${this.statusCode}`,
       );
     }

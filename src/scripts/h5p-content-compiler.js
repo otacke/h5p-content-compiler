@@ -161,7 +161,7 @@ export default class ContentCompiler extends H5P.EventDispatcher {
       {
         dictionary: this.dictionary,
         globals: this.globals,
-        title: Util.purifyHTML(this.extras?.metadata?.title),
+        title: Util.toPlainText(this.extras?.metadata?.title),
         startWithEverything: this.params.behaviour.startWithEverything,
         allKeywordsPreselected: this.params.behaviour.allKeywordsPreselected,
         bindSelectionToTags: this.params.behaviour.bindSelectionToTags,
